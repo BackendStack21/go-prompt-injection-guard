@@ -1,6 +1,6 @@
 module github.com/BackendStack21/go-prompt-injection-guard
 
-go 1.24.7
+go 1.26
 
 require (
 	github.com/daulet/tokenizers v1.27.0

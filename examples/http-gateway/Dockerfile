@@ -2,7 +2,7 @@
 # Build context is the repository root:
 #   docker build -f examples/http-gateway/Dockerfile -t piguard-gateway .
 
-FROM golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac AS build
+FROM golang:1.26-bookworm@sha256:483d6e0728a0e58f9e87e01ae9d80ef4181725efc9fadf659d398b3698bd60f7 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
