@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"time"
 
-	piguard "github.com/BackendStack21/go-prompt-injection-detector"
+	piguard "github.com/BackendStack21/go-prompt-injection-guard"
 )
 
 // tokenizerCommit is the HuggingFace commit SHA the tokenizer.json is fetched

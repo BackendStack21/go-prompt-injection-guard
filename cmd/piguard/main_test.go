@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	piguard "github.com/BackendStack21/go-prompt-injection-detector"
-	"github.com/BackendStack21/go-prompt-injection-detector/internal/testutil"
+	piguard "github.com/BackendStack21/go-prompt-injection-guard"
+	"github.com/BackendStack21/go-prompt-injection-guard/internal/testutil"
 )
 
 var ortAvailable bool

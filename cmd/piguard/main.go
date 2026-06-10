@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	piguard "github.com/BackendStack21/go-prompt-injection-detector"
+	piguard "github.com/BackendStack21/go-prompt-injection-guard"
 )
 
 // version is stamped at build time via -ldflags "-X main.version=<tag>".

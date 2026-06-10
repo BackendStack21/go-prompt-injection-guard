@@ -12,7 +12,7 @@ import (
 	tokenizers "github.com/daulet/tokenizers"
 	ort "github.com/yalue/onnxruntime_go"
 
-	"github.com/BackendStack21/go-prompt-injection-detector/internal/testutil"
+	"github.com/BackendStack21/go-prompt-injection-guard/internal/testutil"
 )
 
 var errInject = errors.New("injected failure")

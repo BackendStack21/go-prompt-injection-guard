@@ -1,4 +1,4 @@
-module github.com/BackendStack21/go-prompt-injection-detector
+module github.com/BackendStack21/go-prompt-injection-guard
 
 go 1.24.7
 

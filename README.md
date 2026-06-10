@@ -1,4 +1,4 @@
-# go-prompt-injection-detector
+# go-prompt-injection-guard
 
 Fast local prompt injection detector for macOS / Linux
 
@@ -184,8 +184,8 @@ coverage, Dockerfile smoke builds) runs on every push and pull request. Pushing 
 attaches a linux-amd64 binary tarball (with checksum) to a GitHub release and
 publishes container images to GHCR:
 
-- `ghcr.io/backendstack21/go-prompt-injection-detector` — the daemon
-- `ghcr.io/backendstack21/go-prompt-injection-detector-gateway` — the HTTP gateway
+- `ghcr.io/backendstack21/go-prompt-injection-guard` — the daemon
+- `ghcr.io/backendstack21/go-prompt-injection-guard-gateway` — the HTTP gateway
 
 ```bash
 git tag v0.1.0 && git push origin v0.1.0
@@ -365,7 +365,7 @@ $ time piguard "test"
 The detector is also usable as a Go package:
 
 ```bash
-go get github.com/BackendStack21/go-prompt-injection-detector
+go get github.com/BackendStack21/go-prompt-injection-guard
 ```
 
 > **Note:** the package uses cgo. Consumers must have the `libtokenizers.a`
@@ -374,7 +374,7 @@ go get github.com/BackendStack21/go-prompt-injection-detector
 > Run `make libtokenizers` in this repo to fetch it.
 
 ```go
-import piguard "github.com/BackendStack21/go-prompt-injection-detector"
+import piguard "github.com/BackendStack21/go-prompt-injection-guard"
 
 det, err := piguard.Load(piguard.DefaultModelDir())
 if err != nil {

@@ -46,7 +46,7 @@ import (
 	"syscall"
 	"time"
 
-	piguard "github.com/BackendStack21/go-prompt-injection-detector"
+	piguard "github.com/BackendStack21/go-prompt-injection-guard"
 )
 
 
