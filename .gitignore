@@ -1,0 +1,16 @@
+# Build output
+/bin/
+
+# Native tokenizers static library (fetched via `make libtokenizers`)
+/lib/
+
+# Go
+*.test
+*.out
+coverage.out
+
+# Exported ONNX model (~735 MB, generated via scripts/export_onnx.py)
+/models/
+
+# Local agent tooling
+/.claude/

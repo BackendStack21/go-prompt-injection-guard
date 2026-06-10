@@ -1,0 +1,13 @@
+# Build artifacts and native libs are fetched/built inside the image.
+lib/
+bin/
+coverage.out
+*.out
+*.test
+
+# VCS / local
+.git/
+.gitignore
+
+# Docs / scratch not needed for the build
+*.md

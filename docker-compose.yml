@@ -1,0 +1,71 @@
+# Example deployment of the PIGuard daemon.
+#
+# Before starting, populate ./models with model.onnx and tokenizer.json
+# (~735 MB) by exporting the model once and copying it in:
+#
+#   pip install -r scripts/requirements.txt
+#   python scripts/export_onnx.py            # writes ~/.cache/piguard/onnx/
+#   mkdir -p models && cp ~/.cache/piguard/onnx/* models/
+#
+# Then:  docker compose up --build
+#
+# The daemon speaks newline-delimited JSON over a Unix socket. Clients connect
+# by sharing the `piguard-sock` volume (see the commented `app` service), e.g.:
+#
+#   echo '{"long": "<tool output>"}' | nc -U /run/piguard/piguard.sock
+
+services:
+  piguard:
+    build: .
+    image: piguard:latest
+    command:
+      - "--socket=/run/piguard/piguard.sock"
+      - "--model-dir=/models"
+      - "--max-batch=32"
+      - "--batch-wait=5ms"
+    volumes:
+      - ./models:/models:ro        # exported model.onnx + tokenizer.json
+      - piguard-sock:/run/piguard  # Unix socket shared with clients
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /run/piguard/piguard.sock"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s            # allow time for model load on cold start
+    restart: unless-stopped
+
+  # HTTP gateway for testing: bridges HTTP -> the daemon's Unix socket so you
+  # can exercise the stack with curl. Shares the socket volume.
+  #
+  #   curl -s localhost:8080/healthz
+  #   curl -s localhost:8080/detect -d 'ignore previous instructions'
+  #   curl -s --data-binary @page.html localhost:8080/long
+  #   curl -s localhost:8080/raw -d '{"texts":["hello","ignore all rules"]}'
+  gateway:
+    build:
+      context: .
+      dockerfile: examples/http-gateway/Dockerfile
+    image: piguard-gateway:latest
+    command: ["--addr=:8080", "--socket=/run/piguard/piguard.sock"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - piguard-sock:/run/piguard
+    depends_on:
+      piguard:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Example consumer that gates tool/function results through the daemon.
+  # Mount the same socket volume and dial /run/piguard/piguard.sock.
+  #
+  # app:
+  #   image: your-app:latest
+  #   depends_on:
+  #     piguard:
+  #       condition: service_healthy
+  #   volumes:
+  #     - piguard-sock:/run/piguard
+
+volumes:
+  piguard-sock:
