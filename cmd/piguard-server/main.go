@@ -49,7 +49,6 @@ import (
 	piguard "github.com/BackendStack21/go-prompt-injection-guard"
 )
 
-
 // version is stamped at build time via -ldflags "-X main.version=<tag>".
 var version = "dev"
 
@@ -181,7 +180,6 @@ collect:
 			j.resp <- jobResult{det: dets[i]}
 		}
 	}
-
 
 }
 
