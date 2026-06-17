@@ -4,5 +4,5 @@
 # for reproducible/audited environments) regenerate with:
 #   pip install pip-tools && pip-compile --generate-hashes scripts/requirements.in
 torch==2.12.0
-transformers==5.10.2
+transformers==5.12.1
 onnxscript==0.7.0
