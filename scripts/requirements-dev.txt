@@ -1,5 +1,5 @@
 # Pinned dependencies for scripts/gen_testdata.py (regenerating test fixtures).
 # Versions current as of 2026-06.
 onnx==1.21.0
-numpy==2.4.6
+numpy==2.5.0
 tokenizers==0.23.1
