@@ -5,4 +5,4 @@
 #   pip install pip-tools && pip-compile --generate-hashes scripts/requirements.in
 torch==2.12.0
 transformers==5.10.2
-onnxscript==0.7.0
+onnxscript==0.7.1
