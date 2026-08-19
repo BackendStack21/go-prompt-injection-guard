@@ -4,7 +4,7 @@
 # cgo is required: the tokenizer bindings link a static library and ONNX Runtime
 # is loaded at runtime. A glibc base is required (the prebuilt libtokenizers.a is
 # a GNU build), so this uses debian-based images rather than Alpine.
-FROM golang:1.26-bookworm@sha256:483d6e0728a0e58f9e87e01ae9d80ef4181725efc9fadf659d398b3698bd60f7 AS builder
+FROM golang:1.27rc3-bookworm@sha256:e265a6dd120f4bff9beabc3e2e5e2f3198bdb6a7235cca1562962863980ea7e2 AS builder
 WORKDIR /src
 
 # Cache module downloads.
